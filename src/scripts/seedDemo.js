@@ -17,6 +17,14 @@ const demoPassword = process.env.SEED_DEMO_PASSWORD || "GeoAssistDemo123!";
 const clientData = [
   { name: "Client Atlas", emailAddress: "client.atlas@geoassist.local", role: "client" },
   { name: "Client Souss", emailAddress: "client.souss@geoassist.local", role: "client" },
+  { name: "Client Tamraght", emailAddress: "client.tamraght@geoassist.local", role: "client" },
+  { name: "Client Dakhla", emailAddress: "client.dakhla@geoassist.local", role: "client" },
+  { name: "Client Tifelt", emailAddress: "client.tifelt@geoassist.local", role: "client" },
+  { name: "Client Hay Salam", emailAddress: "client.haysalam@geoassist.local", role: "client" },
+  { name: "Client Anza", emailAddress: "client.anza@geoassist.local", role: "client" },
+  { name: "Client Tilila", emailAddress: "client.tilila@geoassist.local", role: "client" },
+  { name: "Client Founty", emailAddress: "client.founty@geoassist.local", role: "client" },
+  { name: "Client Tassila", emailAddress: "client.tassila@geoassist.local", role: "client" },
 ];
 
 const technicianData = [
@@ -34,6 +42,62 @@ const technicianData = [
     disponibilite: false,
     geoPoint: { type: "Point", coordinates: [-9.546, 30.356] },
   },
+  {
+    name: "Technicien Ait Melloul",
+    emailAddress: "technicien.aitmelloul@geoassist.local",
+    role: "technicien",
+    disponibilite: true,
+    geoPoint: { type: "Point", coordinates: [-9.504, 30.339] },
+  },
+  {
+    name: "Technicien Bensergao",
+    emailAddress: "technicien.bensergao@geoassist.local",
+    role: "technicien",
+    disponibilite: true,
+    geoPoint: { type: "Point", coordinates: [-9.569, 30.389] },
+  },
+  {
+    name: "Technicien Dchira",
+    emailAddress: "technicien.dchira@geoassist.local",
+    role: "technicien",
+    disponibilite: false,
+    geoPoint: { type: "Point", coordinates: [-9.528, 30.375] },
+  },
+  {
+    name: "Technicien Tamraght",
+    emailAddress: "technicien.tamraght@geoassist.local",
+    role: "technicien",
+    disponibilite: true,
+    geoPoint: { type: "Point", coordinates: [-9.679, 30.506] },
+  },
+  {
+    name: "Technicien Anza",
+    emailAddress: "technicien.anza@geoassist.local",
+    role: "technicien",
+    disponibilite: true,
+    geoPoint: { type: "Point", coordinates: [-9.607, 30.438] },
+  },
+  {
+    name: "Technicien Tilila",
+    emailAddress: "technicien.tilila@geoassist.local",
+    role: "technicien",
+    disponibilite: true,
+    geoPoint: { type: "Point", coordinates: [-9.559, 30.407] },
+  },
+  {
+    name: "Technicien Founty",
+    emailAddress: "technicien.founty@geoassist.local",
+    role: "technicien",
+    disponibilite: true,
+    geoPoint: { type: "Point", coordinates: [-9.625, 30.405] },
+  },
+  {
+    name: "Technicien Tassila",
+    emailAddress: "technicien.tassila@geoassist.local",
+    role: "technicien",
+    disponibilite: true,
+    geoPoint: { type: "Point", coordinates: [-9.551, 30.371] },
+  },
 ];
 
 const siteData = [
@@ -43,6 +107,10 @@ const siteData = [
   { name: "Bureau Bensergao", address: "Bensergao, Agadir", client: 1, secteur: "BENSERGAO", coordinates: [-9.569, 30.389] },
   { name: "Clinique Dchira", address: "Centre, Dchira", client: 1, secteur: "DCHIRA", coordinates: [-9.528, 30.375] },
   { name: "Magasin Agadir", address: "Talborjt, Agadir", client: 1, secteur: "AGADIR", coordinates: [-9.59, 30.418] },
+  { name: "Hotel Tamraght", address: "Tamraght, Agadir", client: 2, secteur: "AGADIR", coordinates: [-9.679, 30.506] },
+  { name: "Residence Anza", address: "Anza, Agadir", client: 3, secteur: "AGADIR", coordinates: [-9.607, 30.438] },
+  { name: "Complexe Tilila", address: "Tilila, Agadir", client: 4, secteur: "BENSERGAO", coordinates: [-9.559, 30.407] },
+  { name: "Centre Founty", address: "Founty, Agadir", client: 5, secteur: "AGADIR", coordinates: [-9.625, 30.405] },
 ];
 
 const interventionData = [
@@ -50,12 +118,12 @@ const interventionData = [
   { site: 1, client: 0, status: INTERVENTION_STATUS.OPEN },
   { site: 2, client: 0, status: INTERVENTION_STATUS.OPEN },
   { site: 3, client: 1, status: INTERVENTION_STATUS.OPEN },
-  { site: 2, client: 0, status: INTERVENTION_STATUS.ASSIGNED, technician: 0 },
-  { site: 4, client: 1, status: INTERVENTION_STATUS.IN_PROGRESS, technician: 1 },
-  { site: 0, client: 0, status: INTERVENTION_STATUS.COMPLETED, technician: 0, durationMinutes: 30 },
-  { site: 1, client: 0, status: INTERVENTION_STATUS.COMPLETED, technician: 1, durationMinutes: 90 },
-  { site: 3, client: 1, status: INTERVENTION_STATUS.COMPLETED, technician: 0, durationMinutes: 45 },
-  { site: 5, client: 1, status: INTERVENTION_STATUS.COMPLETED, technician: 1, durationMinutes: 60 },
+  { site: 2, client: 2, status: INTERVENTION_STATUS.ASSIGNED, technician: 2 },
+  { site: 4, client: 3, status: INTERVENTION_STATUS.IN_PROGRESS, technician: 3 },
+  { site: 6, client: 4, status: INTERVENTION_STATUS.COMPLETED, technician: 4, durationMinutes: 30 },
+  { site: 7, client: 5, status: INTERVENTION_STATUS.COMPLETED, technician: 5, durationMinutes: 90 },
+  { site: 8, client: 6, status: INTERVENTION_STATUS.COMPLETED, technician: 6, durationMinutes: 45 },
+  { site: 9, client: 7, status: INTERVENTION_STATUS.COMPLETED, technician: 7, durationMinutes: 60 },
 ];
 
 async function seedUsers(data) {
@@ -64,25 +132,29 @@ async function seedUsers(data) {
 
   for (const [index, userData] of data.entries()) {
     const now = new Date();
-    const user = await User.findOneAndUpdate(
-      { emailAddress: userData.emailAddress },
-      {
-        $set: {
-          ...userData,
-          ...(userData.role === "technicien"
-            ? { positionUpdatedAt: now }
-            : {}),
+    try {
+      const user = await User.findOneAndUpdate(
+        { emailAddress: userData.emailAddress },
+        {
+          $set: {
+            ...userData,
+            ...(userData.role === "technicien"
+              ? { positionUpdatedAt: now }
+              : { geoPoint: null, positionUpdatedAt: null }),
+          },
+          $setOnInsert: { password },
         },
-        $setOnInsert: { password },
-      },
-      {
-        new: true,
-        upsert: true,
-        runValidators: true,
-        setDefaultsOnInsert: true,
-      }
-    );
-    users[index] = user;
+        {
+          new: true,
+          upsert: true,
+          runValidators: true,
+          setDefaultsOnInsert: true,
+        }
+      );
+      users[index] = user;
+    } catch (error) {
+      throw new Error(`Échec du seed pour ${userData.emailAddress}: ${error.message}`);
+    }
   }
 
   return users;
@@ -205,7 +277,7 @@ async function seedDemo() {
     const sites = await seedSites(clients);
     await seedInterventions(clients, technicians, sites);
 
-    console.log("Données de démonstration ajoutées : 2 clients, 2 techniciens, 5 secteurs, 6 sites et 10 interventions.");
+    console.log("Données de démonstration ajoutées : 10 clients, 10 techniciens, 5 secteurs, 10 sites et 10 interventions.");
     console.log(`Mot de passe des comptes de démonstration : ${demoPassword}`);
   } finally {
     await mongoose.disconnect();

@@ -285,7 +285,7 @@
       sameId(intervention.assignedTechnicien, user._id);
 
     if (!isClient && !isAssignedTechnician) {
-      throw createError(404, "Intervention introuvable.");
+      throw createError(403, "Seul le client auteur ou le technicien assigné peut ajouter une note.");
     }
     if (intervention.status === INTERVENTION_STATUS.COMPLETED) {
       throw createError(409, "Impossible d’ajouter une note après la clôture de l’intervention.");

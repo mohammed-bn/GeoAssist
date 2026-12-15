@@ -1,6 +1,20 @@
 const siteService = require("../services/site.service");
 
 
+const getMySites = async (req, res, next) => {
+  try {
+    const clientId = req.user._id;
+    const sites = await siteService.getClientSites(clientId);
+    return res.status(200).json({
+      success: true,
+      count: sites.length,
+      data: sites,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 const createSite = async (req, res, next) => {
   try {
     const clientId = req.user._id;

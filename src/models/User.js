@@ -23,7 +23,7 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: true,
-      minlength:[8],
+      minlength: 8,
     },
 
     role: {
@@ -37,7 +37,9 @@ const userSchema = new mongoose.Schema(
       required: function () {
         return this.role === "technicien";
       },
-      default: undefined,
+      default: function () {
+        return this.role === "technicien" ? false : undefined;
+      },
     },
 
     geoPoint: {
@@ -72,6 +74,12 @@ const userSchema = new mongoose.Schema(
             "Les coordonnées doivent être [longitude, latitude] valides.",
         },
       },
+
+    },
+
+    positionUpdatedAt: {
+      type: Date,
+      default: null,
     },
   },
   { timestamps: true },

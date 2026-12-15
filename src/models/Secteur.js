@@ -17,6 +17,12 @@ const secteurSchema = new mongoose.Schema(
       uppercase: true,
     },
 
+    active: {
+      type: Boolean,
+      default: true,
+      required: true,
+    },
+
     geoPoint: {
       type: {
         type: String,
