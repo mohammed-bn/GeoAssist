@@ -22,12 +22,12 @@ const createSite = async (clientId, siteData) => {
 
     const { name, address, secteur, location } = siteData;
 
-    const existingSecteur = await Secteur.findById(secteur);
+    const existingSecteur = await Secteur.findOne({ _id: secteur, active: true });
 
     if (!existingSecteur) {
         throw createError(
             400,
-            "The selected secteur does not exist or is inactive."
+            "Le secteur sélectionné est introuvable ou inactif."
         );
     }
 
@@ -73,7 +73,7 @@ const updateSite = async (siteId, clientId, updates) => {
         if (locationChanged && hasInterventions) {
             throw createError(
                 409,
-                "Location cannot be modified after the first intervention."
+                "La position ne peut pas être modifiée après la première intervention."
             );
         }
 
@@ -94,18 +94,21 @@ const updateSite = async (siteId, clientId, updates) => {
         if (secteurChanged && hasInterventions) {
             throw createError(
                 409,
-                "Secteur cannot be modified after the first intervention."
+                "Le secteur ne peut pas être modifié après la première intervention."
             );
         }
 
         if (secteurChanged) {
 
-            const existingSecteur = await Secteur.findById(updates.secteur);
+            const existingSecteur = await Secteur.findOne({
+                _id: updates.secteur,
+                active: true,
+            });
 
             if (!existingSecteur) {
                 throw createError(
                     400,
-                    "The selected secteur does not exist or is inactive."
+                    "Le secteur sélectionné est introuvable ou inactif."
                 );
             }
 

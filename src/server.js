@@ -10,10 +10,10 @@ async function startServer() {
     await connectDatabase();
 
     app.listen(port, () => {
-      console.log(`Server running on http://localhost:${port}`);
+      console.log(`Serveur démarré sur http://localhost:${port}`);
     });
   } catch (error) {
-    console.error("Server startup failed:", error.message);
+    console.error("Échec du démarrage du serveur :", error.message);
     process.exit(1);
   }
 }

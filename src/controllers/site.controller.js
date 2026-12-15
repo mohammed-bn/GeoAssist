@@ -1,4 +1,3 @@
-
 const siteService = require("../services/site.service");
 
 
@@ -30,7 +29,7 @@ const createSite = async (req, res, next) => {
 
     return res.status(201).json({
       success: true,
-      message: "Site created successfully.",
+      message: "Site créé avec succès.",
       data: site,
     });
   } catch (error) {
@@ -47,13 +46,13 @@ const updateSite = async (req, res, next) => {
     if (!updatedSite) {
       return res.status(404).json({
         success: false,
-        message: "Site not found.",
+        message: "Site introuvable.",
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: "Site updated successfully.",
+      message: "Site modifié avec succès.",
       data: updatedSite,
     });
   } catch (error) {
@@ -61,9 +60,4 @@ const updateSite = async (req, res, next) => {
   }
 };
 
-
-module.exports = {
-  getMySites,
-  createSite,
-  updateSite,
-};
+module.exports = {getMySites, createSite, updateSite};

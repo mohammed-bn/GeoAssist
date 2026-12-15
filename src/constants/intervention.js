@@ -1,0 +1,13 @@
+const INTERVENTION_STATUS = Object.freeze({
+  OPEN: "a_prendre_en_charge",
+  ASSIGNED: "affectee",
+  IN_PROGRESS: "en_cours",
+  COMPLETED: "terminee",
+});
+
+const ACTIVE_INTERVENTION_STATUSES = [
+  INTERVENTION_STATUS.ASSIGNED,
+  INTERVENTION_STATUS.IN_PROGRESS,
+];
+
+module.exports = { INTERVENTION_STATUS, ACTIVE_INTERVENTION_STATUSES };

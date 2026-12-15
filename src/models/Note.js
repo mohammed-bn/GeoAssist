@@ -5,7 +5,6 @@ const noteSchema = new mongoose.Schema(
   {
     sujet: {
       type: String,
-      required: true,
       trim: true,
     },
 
@@ -13,6 +12,8 @@ const noteSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+      minlength: 1,
+      maxlength: 1000,
     },
 
     intervention: {

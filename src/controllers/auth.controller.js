@@ -1,29 +1,8 @@
-const authService = require("../services/authService");
+const authService = require("../services/auth.service");
 
-
-const register = async (req, res) => {
+const login = async (req, res, next) => {
   try {
-    const userData = req.body;
-
-    const result = await authService.register(userData);
-
-    return res.status(201).json({
-      success: true,
-      message: "User registered successfully.",
-      data: result,
-    });
-  } catch (error) {
-    return res.status(error.statusCode || 500).json({
-      success: false,
-      message: error.message || "Internal server error.",
-    });
-  }
-};
-
-
-const login = async (req, res) => { 
-  try {
-    const { emailAddress, password } = req.body;
+    const { emailAddress, password } = req.body || {};
 
     const result = await authService.login({
       emailAddress,
@@ -32,36 +11,29 @@ const login = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Login successful.",
+      message: "Connexion réussie.",
       data: result,
     });
   } catch (error) {
-    return res.status(error.statusCode || 500).json({
-      success: false,
-      message: error.message || "Internal server error.",
-    });
+    return next(error);
   }
 };
 
+const me = (req, res) =>
+  res.status(200).json({
+    success: true,
+    data: req.user,
+  });
 
-
-const logout = async (req, res) => {
-  try {
-    return res.status(200).json({
-      success: true,
-      message: "Logout successful.",
-    });
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: "Internal server error.",
-    });
-  }
+const logout = (req, res) => {
+  return res.status(200).json({
+    success: true,
+    message: "Déconnexion réussie. Supprimez le jeton d’accès côté client.",
+  });
 };
-
 
 module.exports = {
-  register,
   login,
+  me,
   logout,
 };
